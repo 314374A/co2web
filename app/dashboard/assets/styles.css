@@ -1,0 +1,56 @@
+:root{ --bg:#0b1520; --bg2:#0f1b28; --txt:#e6f1ff; --muted:#9fb2c7; --chip:#1f2d3c; --card:#0e1823; --line:#233244; --btn:#60f0c6; --btn2:#1a2a3a; }
+body{ background: radial-gradient(1200px 600px at 20% 10%, #11273a 0%, var(--bg) 60%), var(--bg); color:var(--txt)}
+.container{max-width:1200px;margin:24px auto;padding:0 16px}
+.hero h1{font-size:46px;line-height:1.1;margin:0 0 12px}
+.hero p{color:var(--muted);margin:0 0 16px}
+.btn{display:inline-block;border:0;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,#6ef3cf,#8ad7ff);color:#0b1520}
+.btn-ghost{background:var(--btn2);color:#cfe6ff;border:1px solid #2a3a4c}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--chip);color:#c9def2;padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid #2a3a4c}
+.grid{display:grid;gap:16px}
+.cards{grid-template-columns:repeat(4,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid --line;border:1px solid var(--line);border-radius:16px;padding:16px}
+.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tab{padding:8px 12px;border-radius:12px;background:#0c1621;border:1px solid #203246;color:#cde2fa;cursor:pointer}
+.tab.is-active{background:#152536}
+.section{margin-top:16px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid #203246;padding:10px;text-align:left}
+label{display:block;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #294058;background:#0b1520;color:#e6f1ff}
+form .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.right{display:flex;gap:8px;justify-content:flex-end}
+.ok{background:#0f3d2e;border:1px solid #1e6b50;color:#b8ffea;padding:8px 10px;border-radius:10px}
+.err{background:#3d0f17;border:1px solid #6b1e2a;color:#ffd0d6;padding:8px 10px;border-radius:10px}
+
+/* Chart wrapper */
+.chart-slot{ position:relative; height:360px; max-width:100%; }
+.chart-slot canvas{ width:100% !important; height:100% !important; display:block; }
+.card.section { min-height: 360px; }
+
+/* Tabs pane visibility */
+.tabpane{ display:none; }
+.tabpane.is-active{ display:block; }
+
+/* (opc) scope3 átmenet */
+#scope3Box{ transition:opacity .15s ease; }
+
+/* Inventory delete button – always clickable */
+.actions .del-btn{
+	cursor: pointer;
+	padding: 6px 8px;
+	border-radius: 8px;
+	border: 1px solid #24364a;
+	background: #0f1b2e;
+	line-height: 1;
+}
+.actions .del-btn:hover{ background:#15283a; }
+
+/* Ha bárhol pointer-events:none volt, itt biztosítsuk, hogy kattintható legyen */
+.actions, .actions * { pointer-events: auto; }
+.table td { position: relative; }
+/* end of styles */
+.chart-slot { position:relative; height: 360px; max-width:100%; }
+.chart-slot canvas { width:100% !important; height:100% !important; display:block; }

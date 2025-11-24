@@ -1,0 +1,39 @@
+# PHP / backend
+vendor/
+composer.lock
+
+# Config / jelszavak
+config.php
+config/*.php
+app/config.php
+app/config/
+.env
+.env.*
+
+# Logs / cache / temp
+storage/
+logs/
+tmp/
+temp/
+cache/
+*.log
+
+# Session / upload
+public/upload/
+public/uploads/
+public/tmp/
+
+# Node / front-end
+node_modules/
+npm-debug.log*
+yarn.lock
+package-lock.json
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,215 @@
+<?php
+return [
+  // Brand + nav
+  'brand'    => 'CO₂ Web',
+  'nav.lang' => 'Language',
+  'lang.en'  => 'English',
+  'lang.de'  => 'Deutsch',
+
+  // --- Marketing / Home (opcionális a dashboardhoz, de meghagyva) ---
+  'home.title_html' => 'Make CSRD/ESRS-ready climate reporting<br><span class="grad">clear and audit-friendly</span>.',
+  'home.lead'       => 'CO₂ Web helps you compile a corporate Greenhouse Gas (GHG) report as part of your sustainability statement — aligned with ESRS E1. No spreadsheets needed: clean inputs, traceable methods, export-ready outputs.',
+  'cta.start'       => 'Start free',
+  'cta.login'       => 'Log in',
+  'bul.1'           => 'Scope 1–2–3 inventory ready',
+  'bul.2'           => 'EU-GDPR consent & evidence locker',
+  'bul.3'           => 'Email verification & 2FA built-in',
+
+  'panel.badge' => 'ESRS E1 Focus',
+  'panel.title' => '“Less noise, more assurance.”',
+  'panel.line'  => 'Clear inputs • Versioning • Audit trail',
+  'badge.remote'=> 'Multi-site',
+  'badge.saas'  => 'SaaS',
+  'badge.api'   => 'Open API',
+
+  'trust.eyebrow' => 'Built on solid tech',
+  'trust.list'    => 'PHP 8 + Composer, MySQL/MariaDB, PHPMailer, 2FA (TOTP), GDPR cookie-consent',
+
+  'features.h' => 'Why teams pick CO₂ Web',
+  'features.p' => 'Fast data capture, transparent methods, ESRS-structured outputs.',
+  'f.1.h' => 'Inventory engine',
+  'f.1.p' => 'Scope 1–2–3 with factor sources, MB/LB for Scope 2, category logic for Scope 3.',
+  'f.2.h' => 'Intensity KPIs',
+  'f.2.p' => 'CO₂e/revenue, CO₂e/product, CO₂e/FTE, CO₂e/m² — time series ready.',
+  'f.3.h' => 'Targets & pathways',
+  'f.3.p' => '2030/2040/2050 milestones and progress monitor.',
+  'f.4.h' => 'Risks & opportunities',
+  'f.4.p' => 'Physical + transition risks, capex/opex notes.',
+  'f.5.h' => 'Supplier portal',
+  'f.5.p' => 'Requests, evidence upload, data-quality labels.',
+  'f.6.h' => 'Assurance support',
+  'f.6.p' => 'Evidence store, audit log, period lock, reviewer/auditor roles.',
+
+  'ess.h'    => 'What your GHG report should include (ESRS E1)',
+  'ess.1.h'  => 'Scope 1–2–3 emissions',
+  'ess.1.p'  => 'Direct (fuel, heating, machinery); indirect from purchased energy; other indirect (value chain: suppliers, business travel, logistics).',
+  'ess.2.h'  => 'Emission intensities / KPIs',
+  'ess.2.p'  => 'e.g., CO₂e per revenue, per product, per FTE, per unit.',
+  'ess.3.h'  => 'Trends & comparisons',
+  'ess.3.p'  => 'Time series and base-year comparisons.',
+  'ess.4.h'  => 'Reduction targets & strategy',
+  'ess.4.p'  => 'Absolute/intensity targets with pathways and governance.',
+  'ess.5.h'  => 'Climate risks & opportunities',
+  'ess.5.p'  => 'Physical and transition risks, opportunities, impacts.',
+  'ess.6.h'  => 'Value chain / suppliers',
+  'ess.6.p'  => 'Supplier assessment and upstream/downstream coverage.',
+  'ess.7.h'  => 'Data methods & assumptions',
+  'ess.7.p'  => 'Factor sources, calculation methods, uncertainty.',
+  'ess.8.h'  => 'Verification / audit',
+  'ess.8.p'  => 'Third-party assurance may be required; provide evidence and trail.',
+  'ess.note' => 'Publish data in an ESRS-structured form for CSRD compliance.',
+
+  'how.h'        => 'Get live in 3 steps',
+  'how.p'        => 'Register • Collect activity data • Export ESRS-structured report.',
+  'how.1.h'      => 'Register',
+  'how.1.p'      => 'Create your org and invite contributors.',
+  'how.2.h'      => 'Collect & document',
+  'how.2.p'      => 'Enter activity data, link factor sources, attach evidence.',
+  'how.3.h'      => 'Review & export',
+  'how.3.p'      => 'Lock period, share ESRS-structured HTML/PDF/CSV.',
+  'quote.text'   => '“We finally have a clean, auditable way to deliver our GHG statement.”',
+  'quote.by'     => '— Sustainability lead, pilot customer',
+  'cta.bottom.h' => 'Ready to build an ESRS-ready GHG statement?',
+  'cta.bottom.p' => 'Launch your reporting space today — we’ll handle the plumbing.',
+  'cta.bottom.start' => 'Create account',
+  'cta.bottom.login' => 'I already have an account',
+
+  // --- Dashboard / App ---
+  'dash.title'    => 'CSRD/ESRS-ready climate reporting',
+  'dash.subtitle' => 'clear and audit-friendly.',
+  'dash.features' => 'Scope 1-2-3 inventory • Intensity KPIs • Targets • Risks • Supplier data • Methods • Audit trail • ESRS E1 export',
+
+  // Buttons
+  'btn.start'         => 'Start',
+  'btn.export_esrs'   => 'Export ESRS E1',
+  'btn.save'          => 'Save',
+  'btn.add'           => 'Add',
+  'btn.invite'        => 'Invite',
+  'btn.upload'        => 'Upload',
+  'btn.download_html' => 'Download (HTML)',
+
+  // Cards / totals
+  'totals'  => 'Totals',
+  'scope1'  => 'Scope 1',
+  'scope2'  => 'Scope 2',
+  'scope3'  => 'Scope 3',
+  'total'   => 'Total',
+  'unit.kg' => 'kg',
+
+  // Charts
+  'trend.last12' => 'Trend (last 12 months)',
+  'kpi.title'    => 'Intensity KPIs',
+  'kpi.hint'     => 'e.g., CO₂e/Revenue, CO₂e/Product, CO₂e/FTE – definitions in table intensity_metrics, values in intensity_values',
+  'kpi.rev'      => 'CO₂e/Revenue',
+  'kpi.fte'      => 'CO₂e/FTE',
+  'kpi.prod'     => 'CO₂e/Product',
+  'chart.y'      => 'kg CO₂e',
+
+  // Tabs
+  'tab.inventory' => 'GHG Inventory (Scope 1/2/3)',
+  'tab.kpi'       => 'Intensity KPI',
+  'tab.targets'   => 'Targets',
+  'tab.risks'     => 'Risks',
+  'tab.suppliers' => 'Value Chain',
+  'tab.methods'   => 'Methodology',
+  'tab.audit'     => 'Audit Center',
+  'tab.report'    => 'Report',
+
+  // Inventory form + table
+  'form.scope'      => 'Scope',
+  'form.scope3_cat' => 'Scope 3 category (if S3)',
+  'form.type'       => 'Type',
+  'form.quantity'   => 'Quantity',
+  'form.unit'       => 'Unit',
+  'form.period'     => 'Period',
+  'form.source'     => 'Source',
+  'form.choose'     => 'Choose',
+  'inventory.recent'=> 'Recent activities',
+  'table.id'        => 'ID',
+  'table.type'      => 'Type',
+  'table.qty'       => 'Quantity',
+  'table.period'    => 'Period',
+
+  // CSV hint
+  'csv.hint'    => 'Prepare CSV with columns: scope,type,quantity,unit,period,scope3_cat,source – import via a dedicated page later.',
+  'csv.summary' => 'CSV import (activity_data)',
+
+  // Targets
+  'targets.title'           => 'Targets & transition plan',
+  'targets.name'            => 'Name',
+  'targets.base'            => 'Base year',
+  'targets.year'            => 'Target year',
+  'targets.type'            => 'Type',
+  'targets.value'           => 'Target value',
+  'targets.owner'           => 'Owner',
+  'targets.status'          => 'Status',
+  'targets.type.absolute'   => 'absolute',
+  'targets.type.intensity'  => 'intensity',
+
+  // Risks
+  'risks.title'     => 'Climate risks and opportunities',
+  'risks.kind'      => 'Type',
+  'risks.kind.risk' => 'risk',
+  'risks.kind.opp'  => 'opportunity',
+  'risks.caption'   => 'Title',
+  'risks.capex'     => 'CAPEX impact (EUR)',
+  'risks.opex'      => 'OPEX impact (EUR)',
+  'risks.impact'    => 'Impact description',
+  'risks.mit'       => 'Mitigation',
+
+  // Suppliers
+  'suppliers.title'   => 'Value chain / Suppliers',
+  'suppliers.name'    => 'Name',
+  'suppliers.email'   => 'Email',
+  'suppliers.status'  => 'Status',
+  'suppliers.invited' => 'Invited',
+
+  // Methods
+  'methods.title'  => 'Methodology & assumptions',
+  'methods.hint'   => 'Source: emission_factors. Scope 2: location-based and market-based supported. Exports include factor metadata for auditability.',
+  'methods.name'   => 'Name',
+  'methods.region' => 'Region',
+  'methods.year'   => 'Year',
+  'methods.method' => 'Method',
+  'methods.input'  => 'Input unit',
+  'methods.kgper'  => 'kgCO₂e/unit',
+
+  // Audit
+  'audit.title'   => 'Audit Center – evidence & trail',
+  'audit.e.title' => 'Title',
+  'audit.e.file'  => 'File',
+  'audit.e.list'  => 'Evidence',
+  'audit.e.sha'   => 'SHA-256',
+  'audit.e.date'  => 'Date',
+  'audit.e.open'  => 'Open',
+  'audit.trail'   => 'Audit trail',
+  'audit.time'    => 'Time',
+  'audit.user'    => 'User',
+  'audit.action'  => 'Action',
+  'audit.entity'  => 'Entity',
+  'audit.details' => 'Details',
+
+  // Report
+  'report.title' => 'ESRS E1 Report builder (quick export)',
+  'report.hint'  => '“Export ESRS E1” returns a simple HTML summary. PDF/XBRL coming later.',
+
+  // Flashes / errors
+  'flash.ok.activity' => 'Activity saved.',
+  'flash.ok.target'   => 'Target saved.',
+  'flash.ok.risk'     => 'Entry saved.',
+  'flash.ok.supplier' => 'Supplier added.',
+  'flash.ok.evidence' => 'Evidence uploaded.',
+  'flash.err.csrf'    => 'Invalid CSRF token. Please refresh the page and try again.',
+
+  // --- Forgot password / Reset password ---
+  // --- Forgot password / Reset password ---
+  'forgot.title'            => 'Forgot password',
+  'forgot.heading'          => 'Forgot password / Passwort zurücksetzen',
+  'forgot.msg_sent'         => 'If an account exists for this e-mail address, we have sent a password reset link.',
+  'forgot.msg_email_required' => 'Please enter your e-mail address.',
+  'forgot.email_label'      => 'E-mail / E-Mail',
+  'forgot.submit'           => 'Reset password / Passwort zurücksetzen',
+  'forgot.submit_resend'    => 'Resend e-mail',
+  'forgot.cooldown_prefix'  => 'Resend e-mail in',
+  'forgot.cooldown_suffix'  => 'seconds',
+];

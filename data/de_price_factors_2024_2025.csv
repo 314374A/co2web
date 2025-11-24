@@ -1,0 +1,13 @@
+geography,category,item,unit,value,currency,valid_from,valid_to,notes,source
+"DE","Electricity","Grid power wholesale","kWh",0.07851,"EUR","","","2024-es nagykereskedelmi villamosenergia-átlagár Németországban (~78,51 €/MWh)","Bundesnetzagentur (2024)"
+"DE","Electricity","Residential electricity (total, incl. taxes)","kWh",0.3943,"EUR","","","Lakossági villamosenergia-ár 2024 (minden adóval és hálózati díjjal)","Germany statistics (2024)"
+"DE","Electricity","Residential electricity","kWh",0.38,"EUR","","","2025 eleji háztartási elektromos ár (Verivox / Clean Energy Wire)","CleanEnergyWire (2025)"
+"DE","Electricity","Industrial electricity (average)","kWh",0.2330,"EUR","","","Ipari villamosenergia-átlagár Németországban (~23,3 ct/kWh)","CubeConcepts (2024)"
+"DE","Electricity","Industrial electricity (average)","kWh",0.19,"USD","","","USA forrás – ipari villamosenergia-ár, átváltás szükséges EUR-ra","TradeGov (2024)"
+"DE","Natural gas","Household heating (residential)","kWh",0.1124,"EUR","","","Háztartási gázár 2024 októberében (~11,24 ct/kWh)","CleanEnergyWire (2024)"
+"DE","Natural gas","New customers (residential)","kWh",0.10,"EUR","","","Új ügyfelek átlagos gázára 2025 elején (~10 ct/kWh)","CleanEnergyWire (2025)"
+"DE","Fuel","Diesel – lower heating value (LHV)","kWh/l",9.9,"","","","Dízel üzemanyag átlagos fűtőértéke 9,9 kWh/l (energiatartalom)","UBA/IEA (2024)"
+"DE","Fuel","Petrol – lower heating value (LHV)","kWh/l",8.8,"","","","Benzin üzemanyag átlagos fűtőértéke 8,8 kWh/l (energiatartalom)","UBA/IEA (2024)"
+"DE","Spend","Emission per EUR","kgCO2e/EUR",0.40,"","","","Gazdasági alapú CO₂-intenzitás (spend-based)","UBA (2024)"
+"DE","CO2 cost","EU ETS average price","EUR/tCO2",85.0,"EUR","","","EU ETS kvótaár 2024 átlag (~85 €/tCO₂)","UBA / EUA futures (2024)"
+"DE","CO2 cost","EU ETS projected price","EUR/tCO2",95.0,"EUR","","","2025-ös előrejelzett ETS ár (~95 €/tCO₂)","UBA / ETS forward (2025)"

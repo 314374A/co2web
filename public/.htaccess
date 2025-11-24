@@ -1,0 +1,3 @@
+<Files "dashboard.php">
+  php_value auto_prepend_file "../app/dashboard/dashboard_wire.php"
+</Files>

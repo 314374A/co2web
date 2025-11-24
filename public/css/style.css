@@ -1,0 +1,376 @@
+/* ===========================
+   Alapszínek, témaváltozók
+=========================== */
+:root{
+  color-scheme: dark;
+  --bg:           hsl(225 6% 10%);
+  --surface:      hsl(225 8% 14%);
+  --surface-2:    hsl(225 8% 18%);
+  --text:         hsl(0 0% 96%);
+  --muted:        hsl(0 0% 72%);
+  --border:       hsl(220 8% 28%);
+  --accent:       hsl(214 100% 55%);
+  --accent-2:     hsl(214 100% 62%);
+  --accent-contrast: hsl(0 0% 100%);
+  --focus-ring:   hsl(214 100% 60% / .35);
+  --error:        hsl(355 80% 62%);
+
+  /* grafikonokhoz finom színek */
+  --chip-bg:      hsl(220 25% 20%);
+  --chip-bd:      hsl(220 20% 30%);
+  --tab-bg:       hsl(220 20% 18%);
+  --tab-bd:       hsl(220 18% 28%);
+  --card-bg:      var(--surface);
+  --card-bd:      var(--border);
+}
+[data-theme="violet"]  { --accent:hsl(264 85% 58%); --accent-2:hsl(264 85% 65%); }
+[data-theme="emerald"] { --accent:hsl(152 67% 45%); --accent-2:hsl(152 67% 52%); }
+[data-theme="orange"]  { --accent:hsl(24 95% 55%);  --accent-2:hsl(24 95% 62%);  }
+
+/* ===========================
+   Alap layout + tipográfia
+=========================== */
+html,body{margin:0;padding:0}
+body{
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Tartalomkonténer */
+.wrap{ max-width:1100px; margin:0 auto; padding:0 16px; }
+.page-wrap{ width:min(960px, 92%); margin: 32px auto; }
+
+/* Címsor */
+h1{ margin: 0 0 16px 0; font-size: 36px; line-height:1.2; }
+
+/* ===========================
+   Header / Navigáció
+=========================== */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav    { display:flex; align-items:center; gap:16px; padding:12px 0; }
+.brand .logo { text-decoration:none; color:var(--text); font-weight:800; letter-spacing:.2px; }
+.menu { list-style:none; display:flex; gap:18px; margin:0; padding:0; }
+.menu a{
+  text-decoration:none; color:var(--text);
+  padding:8px 10px; border-radius:10px;
+}
+.menu a:hover  { background: var(--surface-2); }
+.menu a.active { background: var(--accent); color: var(--accent-contrast); }
+.spacer { flex:1; }
+
+/* Logout gomb a fejlécben */
+.logout-form { margin:0; }
+.btn-link{
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:8px 12px;
+  cursor:pointer;
+  color:var(--text);
+}
+.btn-link:hover{ background:var(--surface-2); }
+
+/* ===========================
+   Card komponens (dashboard)
+=========================== */
+.card{
+  background: var(--card-bg);
+  border: 1px solid var(--card-bd);
+  border-radius: 12px;
+  padding: 16px;
+}
+.card__header{ margin-bottom: 10px; }
+.card__header h3{ margin:0; font-size: 18px; }
+.card__body{ min-height: 0; }
+
+/* Szekció margó */
+.section{ margin-top: 16px; }
+
+/* ===========================
+   Chips / Tabs (dashboard)
+=========================== */
+.chips{ display:flex; gap:8px; flex-wrap:wrap; }
+
+.chip{
+  background: var(--chip-bg);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--chip-bd);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap:6px;
+}
+.chip.is-active{ background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 8px; }
+
+.tab{
+  padding:8px 12px; border-radius:10px;
+  background: var(--tab-bg);
+  border:1px solid var(--tab-bd);
+  color: var(--text);
+  cursor:pointer;
+}
+.tab.is-active{ background: var(--surface-2); border-color: var(--accent); }
+
+.tabpane{ display:none; }
+.tabpane.is-active{ display:block; }
+
+/* ===========================
+   Táblázat
+=========================== */
+.table{ width:100%; border-collapse:collapse; }
+.table th,.table td{
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+.table td { position: relative; }
+
+/* ===========================
+   Form stílusok – CSAK tartalom
+=========================== */
+.page-wrap label{ display:block; margin:12px 0 6px; font-weight:600; }
+.page-wrap input,
+.page-wrap select,
+.page-wrap button{
+  width:100%;
+  padding:12px;
+  box-sizing:border-box;
+  background: var(--surface);
+  color: var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.page-wrap input::placeholder{ color: var(--muted); }
+.page-wrap input:focus,
+.page-wrap select:focus{
+  outline:none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+.page-wrap .row{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.page-wrap .hint{ font-size:12px; color: var(--muted); margin-top:4px }
+.page-wrap button{
+  margin-top:16px; background: var(--accent); color: var(--accent-contrast);
+  font-weight:700; border:0; cursor:pointer;
+}
+.page-wrap button:hover{ background: var(--accent-2); }
+.page-wrap .err{ color: var(--error); margin-top:10px; font-weight:600 }
+.tos{ display:flex; gap:8px; align-items:center; margin-top:10px; }
+
+/* ===========================
+   Autocomplete dropdown
+=========================== */
+.suggestions{ position:relative }
+.dropdown{
+  position:absolute; left:0; right:0; top:100%;
+  background: var(--surface-2); color: var(--text);
+  border:1px solid var(--border); border-radius:10px; margin-top:6px; padding:6px;
+  max-height:240px; overflow:auto; z-index:50; box-shadow:0 8px 24px rgba(0,0,0,.35)
+}
+.dropdown div{ padding:10px; border-radius:8px; cursor:pointer }
+.dropdown div:hover{ background: var(--surface) }
+
+/* Honeypot (képernyőn kívül, nem display:none) */
+.hp-wrap{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden }
+
+/* ===========================
+   intl-tel-input (sötét)
+=========================== */
+.iti { width:100%; }
+.iti__selected-flag, .iti__flag-container { background: var(--surface); border-color: var(--border); }
+.iti__country-list{
+  background: var(--surface-2); color: var(--text);
+  border:1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.iti__country.iti__highlight{ background: var(--surface) }
+.iti__divider{ border-top-color: var(--border) }
+.iti__search-input{
+  background: var(--surface); color: var(--text);
+  border:1px solid var(--border);
+}
+.iti--separate-dial-code .iti__selected-dial-code{ color: var(--text) }
+
+/* ===========================
+   Theme eszköztár
+=========================== */
+.toolbar{ display:flex; gap:8px; align-items:center; margin:8px 0 16px; }
+.toolbar span{ font-size:12px; color: var(--muted); }
+.toolbar select{ max-width:220px; }
+
+/* ===========================
+   2FA oldal
+=========================== */
+.page-wrap.narrow{ width:min(720px, 92%); margin: 40px auto; }
+.twofa-title{ font-size:52px; line-height:1.1; margin:0 0 16px; }
+.twofa-lead{ color: var(--muted); font-size:22px; margin: 0 0 22px; }
+.twofa-row{ display:flex; gap:10px; align-items:center; margin: 10px 0 14px; }
+.twofa-row label{ font-size:22px; font-weight:600; margin:0 12px 0 0; }
+.twofa-input{
+  width: 320px; padding: 12px 14px; font-size:22px;
+  background: var(--surface); color: var(--text);
+  border:1px solid var(--border); border-radius:10px;
+}
+.twofa-input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 4px var(--focus-ring); }
+.twofa-btn{ padding:12px 16px; font-size:18px; border:0; border-radius:10px; cursor:pointer;
+  background:var(--accent); color:var(--accent-contrast); font-weight:700; }
+.twofa-btn:disabled{ opacity:.6; cursor:not-allowed; }
+.twofa-link{ color: var(--accent-2); text-decoration: underline; }
+.twofa-err{ color: var(--error); font-weight:700; margin-top:10px; }
+.twofa-ok{ color:#8ff0a4; font-weight:700; margin-top:10px; }
+
+/* ===========================
+   Mobil finomhangolás
+=========================== */
+@media (max-width: 640px){
+  .page-wrap .row{ grid-template-columns: 1fr; }
+  h1{ font-size: 28px; }
+}
+
+/* ===========================
+   COOKIE banner
+=========================== */
+.cc-wrap{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  display: flex; justify-content: center;
+  padding: 16px;
+  background: transparent;
+}
+.cc-wrap.cc-hidden{ display: none; }
+
+.cc-card{
+  width: min(980px, 96%);
+  background: var(--surface, #141922);
+  color: var(--text, #e9eef5);
+  border: 1px solid var(--border, #263042);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.4);
+  padding: 16px;
+}
+
+.cc-title{ font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.cc-text{ color: var(--muted,#95a2b3); line-height: 1.5; }
+.cc-text a{ color: var(--accent,#4ea1ff); text-decoration: underline; }
+
+.cc-actions{
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.cc-btn{
+  appearance: none; border: 1px solid var(--border,#263042);
+  background: var(--surface,#141922); color: var(--text,#e9eef5);
+  padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.cc-btn:hover{ filter: brightness(1.08); }
+.cc-btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+.cc-primary{ background: var(--accent,#4ea1ff); color: #041020; border-color: transparent; }
+.cc-secondary{ background: var(--surface,#141922); }
+.cc-ghost{ background: transparent; }
+
+.cc-modal{
+  border: none; padding: 0; background: transparent;
+}
+.cc-modal::backdrop{ background: rgba(0,0,0,.55); }
+.cc-modal-card{
+  width: min(560px, 96%);
+  background: var(--surface, #141922);
+  color: var(--text, #e9eef5);
+  border: 1px solid var(--border,#263042);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  padding: 16px;
+}
+.cc-row{ display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+.cc-modal-actions{ display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+
+/* =========================================================
+   DASHBOARD CHARTS – GRAFIKONOK STÍLUSAI (ÚJ BLOKK)
+========================================================= */
+
+/* több chart rácsba rendezve (ha egyszerre több kártyát teszel ki) */
+.charts-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin: 16px 0;
+}
+
+/* egységes chart tartó – magasság fix/felezhető */
+.card .chart-slot{
+  position: relative;
+  width: 100%;
+  height: 360px;
+  min-height: 360px;
+}
+.card .chart-slot > canvas{
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* kis címsor-margó a kártyákon */
+.card.section h3{ margin: 0 0 8px 0; }
+
+/* inventory művelet gomb (törlés) – maradjon kattintható */
+.actions, .actions * { pointer-events: auto; }
+.actions .del-btn{
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--tab-bd);
+  background: var(--tab-bg);
+  line-height: 1;
+}
+.actions .del-btn:hover{ background: var(--surface-2); }
+
+/* (opcionális) átmenet a scope3 dobozra */
+#scope3Box{ transition: opacity .15s ease; }
+
+/* =========================================================
+   UNIFIED ANALYTICS TOOLBAR (view-váltó)
+   (Compare UI eltávolítva)
+========================================================= */
+.chart-toolbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:8px 0 12px;
+}
+.view-btn{
+  background: var(--chip-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.view-btn.is-active{
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: transparent;
+}
+
+/* korábbi compare layout: egységesítve egyoszloposra */
+.charts-compare{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+  position:relative;
+}
+
+/* ===== A “Compare two views” UI teljes rejtése ===== */
+.compare,
+#compareToggle,
+.compare-picker,
+#chartSideWrap{
+  display:none !important;
+}

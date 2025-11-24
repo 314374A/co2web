@@ -1,0 +1,124 @@
+/* --- Language dropdown – glass / dark --- */
+:root{
+  --dd-bg: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  --dd-stroke: rgba(255,255,255,.10);
+  --dd-text: #e8f0ff;
+  --dd-muted: #a6b8d6;
+  --dd-ring: rgba(92,192,255,.35);
+  --dd-shadow: 0 12px 34px rgba(0,0,0,.45);
+  --dd-radius: 12px;
+}
+
+.langdd{ position:relative; margin-left:auto; }
+.langdd__btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  height:38px; padding:0 14px; border-radius:10px;
+  border:1px solid var(--dd-stroke);
+  background: rgba(255,255,255,.04);
+  color: var(--dd-text); font-weight:600; cursor:pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .08s ease;
+}
+.langdd__btn:hover{ border-color: rgba(255,255,255,.18); }
+.langdd__btn:active{ transform: translateY(1px); }
+.langdd__btn:focus-visible{ outline:2px solid var(--dd-ring); outline-offset:2px; }
+
+.langdd .globe{ width:17px; height:17px; fill:none; stroke:#cfe1ff; stroke-width:1.5 }
+.langdd .caret{
+  width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent;
+  border-top:6px solid #cfe1ff; transition: transform .15s ease;
+}
+.langdd[aria-expanded="true"] .caret{ transform: rotate(-180deg); }
+
+.langdd__menu{
+  position:absolute; right:0; top:calc(100% + 10px); min-width:220px;
+  margin:0; padding:8px; list-style:none; z-index:1000;
+  display:none;
+  background: var(--dd-bg);
+  border:1px solid var(--dd-stroke);
+  border-radius: var(--dd-radius);
+  box-shadow: var(--dd-shadow);
+  backdrop-filter: blur(12px);
+}
+.langdd[aria-expanded="true"] .langdd__menu{ display:block; animation:ddIn .12s ease-out }
+@keyframes ddIn{ from{ opacity:0; transform:translateY(-4px) } to{ opacity:1; transform:translateY(0) } }
+
+.langdd__menu a{
+  display:flex; align-items:center; gap:.6rem;
+  padding:10px 12px; border-radius:10px;
+  color: var(--dd-text); text-decoration:none; position:relative;
+}
+.langdd__menu a:hover, .langdd__menu a:focus{
+  background: rgba(255,255,255,.08); outline:none;
+}
+.langdd__menu a.is-active{ color:#ffffff; }
+.langdd__menu a.is-active::before{
+  content:""; width:8px; height:8px; border-radius:50%;
+  background:#7af3c5; box-shadow:0 0 0 3px rgba(122,243,197,.25);
+}
+.langdd__menu li{ margin:0; }
+
+/* noscript fallback (ha használsz) */
+.lang-noscript{ margin-left:auto; color:var(--dd-muted); }
+.lang-noscript a{ color:#fff; text-decoration:none; margin:0 6px; }
+.lang-noscript a:hover{ text-decoration:underline; }
+
+@media (prefers-reduced-motion: reduce){
+  .langdd__menu{ animation:none }
+}
+/* --- HARDENED OVERRIDES --- */
+/* A nav elrendezése: menü balra, nyelvváltó jobbra */
+.main-nav{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+}
+.main-nav .menu{
+  display:flex !important;
+  gap:12px !important;
+  margin:0 !important;
+  padding:0 !important;
+  list-style:none !important;
+}
+
+/* A dropdown UL legyen alapból rejtve – mindent felülírunk */
+.langdd__menu{
+  display:none !important;
+  list-style:none !important;
+  margin:0 !important;
+  padding:8px !important;
+}
+.langdd__menu li{
+  list-style:none !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.langdd__menu li::marker{ content:'' !important; }
+
+/* Csak akkor jelenjen meg, ha aria-expanded=true a konténeren */
+.langdd[aria-expanded="true"] .langdd__menu{
+  display:block !important;
+}
+
+/* A gomb stílusa (nehogy más CSS elvigye) */
+.langdd__btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:.6rem !important;
+  height:38px !important;
+  padding:0 14px !important;
+  border-radius:10px !important;
+  border:1px solid var(--dd-stroke) !important;
+  background:rgba(255,255,255,.04) !important;
+  color:var(--dd-text) !important;
+  font-weight:600 !important;
+}
+.langdd .caret{
+  width:0; height:0;
+  border-left:5px solid transparent; border-right:5px solid transparent;
+  border-top:6px solid #cfe1ff;
+  margin-left:.35rem;
+}
+/* style.css kiegészítés */
+.main-nav{ display:flex; align-items:center; gap:12px }
+.main-nav .menu{ display:flex; gap:12px; margin:0; padding:0; list-style:none }
